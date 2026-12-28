@@ -7,12 +7,12 @@ from PIL import Image
 import os
 
 from model import get_model
-from dataset import get_cifar10_classes, get_cifar10_transforms
+from dataset import get_cifar10_classes, load_cifar10_data
 
 def load_trained_model(model_path, device):
     """Load a trained model from file"""
     model = get_model(num_classes=10, device=device)
-    model.load_state_dict(torch.load(model_path, map_location=device))
+    model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
     return model
 
@@ -142,8 +142,7 @@ def evaluate_model(model_path='best_model.pth'):
     model = load_trained_model(model_path, device)
     
     # Load test data
-    from dataset import load_cifar10_data
-    _, test_loader = load_cifar10_data(batch_size=128, num_workers=2)
+    _, _, test_loader = load_cifar10_data(batch_size=128, num_workers=2)
     
     # Get class names
     classes = get_cifar10_classes()

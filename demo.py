@@ -1,7 +1,6 @@
 import torch
 import torch.nn.functional as F
 import cv2
-import numpy as np
 from PIL import Image
 import matplotlib.pyplot as plt
 from torchvision import transforms
@@ -18,7 +17,7 @@ class ImageClassifierDemo:
         # Load model
         if os.path.exists(model_path):
             self.model = get_model(num_classes=10, device=self.device)
-            self.model.load_state_dict(torch.load(model_path, map_location=self.device))
+            self.model.load_state_dict(torch.load(model_path, map_location=self.device, weights_only=True))
             self.model.eval()
             print(f"Model loaded from {model_path}")
         else:
